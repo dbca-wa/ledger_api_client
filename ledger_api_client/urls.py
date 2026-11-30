@@ -14,7 +14,9 @@ urlpatterns = [
         re_path(r'^ledger-api/create-token-session', views.CreateTokenPaymentSession.as_view(), name='ledgergw-token-payment-details'),
         re_path(r'^ledger-ui/token-payment-success', views.TokenPaymentSuccess.as_view(), name='ledgergw-token-payment-success'),
         re_path(r'^ledger-api/pay-invoice/(?P<reference>\d+)/$', views.PayInvoice.as_view(), name='ledgergw-payment-invoice'),
-        
+
+        re_path(r'^ledger-api/payment-error$', views.PaymentError.as_view(), name='ledgergw-payment-error'),
+
         #url(r'^ledger-api/process-payment$', views.ProcessPaymentCheckout.as_view(), name='ledgergw-process-payment'),
         # api
         re_path(r'^ledger-api/get-card-tokens', api.get_card_tokens),

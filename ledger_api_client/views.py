@@ -37,7 +37,18 @@ from django.views import generic
 #from ledger.payments.models import Invoice
 #from ledger.payments.mixins import InvoiceOwnerMixin
 
+class PaymentError(TemplateView):
+    template_name = 'payments/payment-details-error.html'
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        context['message'] = self.request.session.pop(
+            'payment_error_message',
+            'An unexpected error occurred.'
+        )
+
+        return context
 
 class PaymentDetailCheckout(TemplateView):
     template_name = 'payments/payment-details.html'
