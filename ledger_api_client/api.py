@@ -19,7 +19,7 @@ import django
 import urllib.request, json
 import urllib.parse
 import traceback
-
+from django.shortcuts import redirect
 
 class CsrfExemptSessionAuthentication(SessionAuthentication):
     def enforce_csrf(self, request):
@@ -61,12 +61,28 @@ def process_payment_hpp(request):
         try:
             resp = requests.post(url, data = myobj, cookies=cookies)
             json_resp = resp.json()
-            return HttpResponseRedirect(json_resp["hpp_redirect_url"])
+            if json_resp['status'] == 200:
+                return HttpResponseRedirect(json_resp["hpp_redirect_url"])
+            else:
+                print("handling error")
+                print(json_resp)
+                error_message = json_resp["error"] if "error" in json_resp else (
+                    "There was an issue attempting to process your payment request. "
+                    "Connection to the payment gateway failed. Please try again later."
+                )
+                request.session['payment_error_message'] = error_message
+                return redirect('/ledger-api/payment-error')
+                
         except Exception as e:
             print ("Process Payment HPP Exception")
             print (e)
-            context ={"message": "There was issue attempting to process your payment request.   Connection to the payment gateway failed please try again later"}
-            resp = get_template('payments/payment-details-message.html').render(context)
+            context ={"message": "There was issue attempting to process your payment request. Connection to the payment gateway failed please try again later."}
+            error_message = (
+                "There was an issue attempting to process your payment request. "
+                "Connection to the payment gateway failed. Please try again later."
+            )
+            request.session['payment_error_message'] = error_message
+            return redirect('/ledger-api/payment-error')
     else:
         pass
         #resp = "ERROR Attempting to connect payment gateway please try again later"
