@@ -361,7 +361,6 @@ def token_create_hpp_preauth_url(request):
 
     return HttpResponse(resp, content_type='application/json')
 
-
 @csrf_exempt
 def get_card_tokens(request):
     django_version = float(str(django.VERSION[0])+'.'+str(django.VERSION[1]))
@@ -392,7 +391,7 @@ def get_card_tokens(request):
           #cookies = {'sessionid': payment_session, 'ledgergw_basket': basket_hash, 'no_header': 'true', 'payment_api_wrapper': 'true','csrftoken': request.POST['payment-csrfmiddlewaretoken'],'LEDGER_API_KEY': api_key,}
           cookies = {'sessionid': payment_session, 'ledgergw_basket': basket_hash, 'no_header': 'true', 'payment_api_wrapper': 'true','LEDGER_API_KEY': api_key,}
 
-    myobj = {'payment_method':'card','PAYMENT_INTERFACE_SYSTEM_PROJECT_CODE': project_code,'PAYMENT_INTERFACE_SYSTEM_ID': system_id, 'user_logged_in' : user_logged_in}
+    myobj = {'payment_method':'card','PAYMENT_INTERFACE_SYSTEM_PROJECT_CODE': project_code,'PAYMENT_INTERFACE_SYSTEM_ID': system_id, 'user_logged_in' : user_logged_in, 'basket_hash': basket_hash}
     for post_field in request.POST:
         if post_field == 'payment-csrfmiddlewaretoken':
             myobj['csrfmiddlewaretoken'] = request.POST[post_field]
@@ -405,7 +404,6 @@ def get_card_tokens(request):
     except Exception as e:
         resp = "ERROR Attempting to connect payment gateway please try again later"
     return HttpResponse(resp, content_type='application/json')
-
 
 @csrf_exempt
 def delete_card_token(request, card_token_id):
@@ -437,7 +435,7 @@ def delete_card_token(request, card_token_id):
           #cookies = {'sessionid': payment_session, 'ledgergw_basket': basket_hash, 'no_header': 'true', 'payment_api_wrapper': 'true','csrftoken': request.POST['payment-csrfmiddlewaretoken'],'LEDGER_API_KEY': api_key,}
           cookies = {'sessionid': payment_session, 'ledgergw_basket': basket_hash, 'no_header': 'true', 'payment_api_wrapper': 'true','LEDGER_API_KEY': api_key,}
 
-    myobj = {'payment_method':'card','PAYMENT_INTERFACE_SYSTEM_PROJECT_CODE': project_code,'PAYMENT_INTERFACE_SYSTEM_ID': system_id, 'card_token_id': card_token_id, 'user_logged_in' : user_logged_in}
+    myobj = {'payment_method':'card','PAYMENT_INTERFACE_SYSTEM_PROJECT_CODE': project_code,'PAYMENT_INTERFACE_SYSTEM_ID': system_id, 'card_token_id': card_token_id, 'user_logged_in' : user_logged_in, 'basket_hash': basket_hash}
     for post_field in request.POST:
         if post_field == 'payment-csrfmiddlewaretoken':
             myobj['csrfmiddlewaretoken'] = request.POST[post_field]
