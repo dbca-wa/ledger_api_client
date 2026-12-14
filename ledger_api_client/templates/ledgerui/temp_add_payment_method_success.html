@@ -26,18 +26,22 @@
 {% endblock %}
 
 {% if message != "" %}
-<div class='row mx-md-n5 border p-2 ms-3 me-3 mb-3'>
-<div class="alert alert-danger" role="alert">{{message}}</div>
+<div class="container">
+    <div class='row mx-md-n5 border p-2 ms-3 me-3 mb-3'>
+    <div class="alert alert-danger" role="alert">{{message}}</div>
+    </div>
 </div>
 {% endif %}
 
 {% if validated %}
-<div class='row mx-md-n5 border p-2 ms-3 me-3 mb-3'>
-<span class="help-block">                      
-    Card has been successfully added for user account with email address {{user.email}}.
+<div class="container">
+    <div class='row mx-md-n5 border p-2 ms-3 me-3 mb-3'>
+    <span class="help-block">                      
+        Card has been successfully added for user account with email address {{user.email}}.
 
-    The added card can now be used by an authorised payment administrator to make payments on behalf of account owner.
-</span>
+        The added card can now be used by an authorised payment administrator to make payments on behalf of account owner.
+    </span>
+    </div>
 </div>
 {% endif %}
 
